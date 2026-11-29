@@ -16,6 +16,7 @@ function buildProject(manifest: AppManifest, info: AppInfo): AppProject {
     version: manifest.version,
     lastUpdate: manifest.lastUpdate,
     downloads: manifest.downloads,
+    storeScreenshots: manifest.storeScreenshots,
     dataDownload: manifest.dataDownload
       ? {
           url: manifest.dataDownload.url,

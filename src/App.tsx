@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import DownloadsPage from './pages/DownloadsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import PrivacyPage from './pages/PrivacyPage';
 import './index.css';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/downloads" element={<DownloadsPage />} />
+            <Route path="/privacidad" element={<PrivacyPage />} />
             <Route path="/project/:id" element={<ProjectDetailPage />} />
           </Routes>
         </main>

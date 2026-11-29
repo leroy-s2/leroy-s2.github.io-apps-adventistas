@@ -1,7 +1,8 @@
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Download, ArrowLeft, Check, Monitor, Apple, Clock, FileText, ExternalLink, X, Minus, Wifi, WifiOff, Music, Database, Image as ImageIcon, AlertTriangle } from 'lucide-react';
+import { Download, ArrowLeft, Check, Monitor, Apple, Clock, FileText, ExternalLink, X, Minus, Wifi, WifiOff, Music, Database, Image as ImageIcon, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getProjectById } from '../data/projects';
+import type { StoreScreenshot as StoreScreenshotData } from '../types';
 import Comments from '../components/Comments';
 import Seo from '../components/Seo';
 import { DownloadCountBadge, useDownloadStats } from '../components/DownloadCounter';
@@ -14,6 +15,84 @@ const CurvedArrow = ({ className }: { className?: string }) => (
     <path d="M70 20 L 80 30 L 70 40" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+const StoreScreenshot = ({ title, image }: { title: string; image: string }) => {
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+
+  return (
+    <div className="rounded-xl border border-white/10 bg-black/10 p-3">
+      <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-lg bg-black/20">
+        {imageUnavailable ? (
+          <p className="px-4 text-center text-sm text-gray-400">
+            Captura pendiente. Actualiza la ruta en el manifest.
+          </p>
+        ) : (
+          <img
+            src={`${import.meta.env.BASE_URL}${encodeURI(image)}`}
+            alt={`Himnario Adventista en ${title}`}
+            className="block h-auto w-full"
+            onError={() => setImageUnavailable(true)}
+          />
+        )}
+      </div>
+      <p className="mt-3 text-center text-sm font-medium text-gray-300">{title}</p>
+    </div>
+  );
+};
+
+const StoreScreenshotCarousel = ({ screenshots }: { screenshots: StoreScreenshotData[] }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeScreenshot = screenshots[activeIndex];
+
+  if (!activeScreenshot) return null;
+
+  return (
+    <div>
+      <StoreScreenshot
+        key={activeScreenshot.image}
+        title={activeScreenshot.title}
+        image={activeScreenshot.image}
+      />
+      {screenshots.length > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveIndex((index) => (index - 1 + screenshots.length) % screenshots.length)}
+            className="rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+            aria-label="Ver captura anterior"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex items-center gap-2" aria-label="Seleccionar captura">
+            {screenshots.map((screenshot, index) => (
+              <button
+                key={screenshot.image}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                  index === activeIndex ? 'bg-adventist-accent' : 'bg-white/30 hover:bg-white/60'
+                }`}
+                aria-label={`Ver captura: ${screenshot.title}`}
+                aria-current={index === activeIndex ? 'true' : undefined}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveIndex((index) => (index + 1) % screenshots.length)}
+            className="rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+            aria-label="Ver captura siguiente"
+          >
+            <ChevronRight size={18} />
+          </button>
+          <span className="text-xs text-gray-400">
+            {activeIndex + 1}/{screenshots.length}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+};
 
 // Icono de Linux personalizado
 const LinuxIcon = ({ className }: { className?: string }) => (
@@ -240,6 +319,44 @@ const ProjectDetailPage = () => {
           </div>
         )}
 
+        {project.storeScreenshots && (
+          <section className="mb-8 animate-fade-in" aria-labelledby="store-screenshots-title">
+            <h2 id="store-screenshots-title" className="mb-4 text-xl font-bold text-white font-serif">
+              Encuéntrala en tiendas oficiales
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {(['linux', 'windows'] as const).map((platform) => {
+                const screenshots = project.storeScreenshots?.[platform] ?? [];
+                if (screenshots.length === 0) return null;
+
+                return (
+                  <div
+                    key={platform}
+                    className={`glass-card rounded-2xl p-4 ${platform === 'linux' ? 'md:col-span-2' : ''}`}
+                  >
+                    <h3 className="mb-3 text-lg font-semibold text-white">
+                      {getPlatformName(platform)}
+                    </h3>
+                    {platform === 'linux' ? (
+                      <StoreScreenshotCarousel screenshots={screenshots} />
+                    ) : (
+                      <div className="grid gap-3">
+                        {screenshots.map((screenshot) => (
+                          <StoreScreenshot
+                            key={screenshot.image}
+                            title={screenshot.title}
+                            image={screenshot.image}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {/* Features Section */}
         <div className="mb-8 animate-fade-in" style={{ animationDelay: '0.15s' }}>
           <h2 className="text-xl font-bold text-white mb-4 font-serif">Características Principales</h2>
@@ -338,8 +455,6 @@ const ProjectDetailPage = () => {
                       <>
                         <a
                           href={`/api/download?platform=${download.platform}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="flex items-center justify-between p-4 rounded-xl bg-adventist-accent text-adventist-dark font-semibold download-btn w-full group"
                         >
                           <div className="flex items-center gap-3">

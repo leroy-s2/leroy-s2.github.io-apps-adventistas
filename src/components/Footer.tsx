@@ -1,4 +1,5 @@
 import { Heart, Github } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -39,6 +40,12 @@ const Footer = () => {
 
         {/* Bottom */}
         <div className="pt-4 text-center">
+          <Link
+            to="/privacidad"
+            className="text-gray-400 text-sm hover:text-white transition-colors"
+          >
+            Política de privacidad
+          </Link>
           <p className="text-gray-500 text-sm flex items-center justify-center gap-1">
             Hecho con <Heart size={14} className="text-red-500" /> para la comunidad adventista
           </p>

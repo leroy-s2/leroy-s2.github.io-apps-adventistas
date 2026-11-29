@@ -2,6 +2,24 @@
   "id": "himnario-adventista",
   "version": "2.1.4",
   "lastUpdate": "2026-08-02",
+  "storeScreenshots": {
+    "linux": [
+      {
+        "title": "Centro de aplicaciones de Ubuntu",
+        "image": "himnario-adventista/Centro de aplicaciones de ubuntu.png"
+      },
+      {
+        "title": "GNOME Software",
+        "image": "himnario-adventista/Tienda gnome software.png"
+      }
+    ],
+    "windows": [
+      {
+        "title": "Microsoft Store",
+        "image": "himnario-adventista/tienda-windows.png"
+      }
+    ]
+  },
   "downloads": [
     {
       "platform": "windows",

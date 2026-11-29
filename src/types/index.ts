@@ -4,6 +4,7 @@ export interface AppManifest {
   version: string;
   lastUpdate: string;
   downloads: DownloadLink[];
+  storeScreenshots?: Partial<Record<'windows' | 'linux', StoreScreenshot[]>>;
   /**
    * `version` es opcional: si se omite, el loader hereda la versión
    * del manifest. Así la versión sigue siendo single-source.
@@ -41,6 +42,7 @@ export interface AppProject {
   lastUpdate: string;
   category: string;
   screenshots: string[];
+  storeScreenshots?: Partial<Record<'windows' | 'linux', StoreScreenshot[]>>;
   features: string[];
   downloads: DownloadLink[];
   dataDownload?: DataDownload;
@@ -61,4 +63,9 @@ export interface DataDownload {
   fileSize: string;
   version: string;
   description: string;
+}
+
+export interface StoreScreenshot {
+  title: string;
+  image: string;
 }
