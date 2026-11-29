@@ -21,7 +21,7 @@ const StoreScreenshot = ({ title, image }: { title: string; image: string }) => 
 
   return (
     <div className="rounded-xl border border-white/10 bg-black/10 p-3">
-      <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-lg bg-black/20">
+      <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-black/20">
         {imageUnavailable ? (
           <p className="px-4 text-center text-sm text-gray-400">
             Captura pendiente. Actualiza la ruta en el manifest.
@@ -30,7 +30,7 @@ const StoreScreenshot = ({ title, image }: { title: string; image: string }) => 
           <img
             src={`${import.meta.env.BASE_URL}${encodeURI(image)}`}
             alt={`Himnario Adventista en ${title}`}
-            className="block h-auto w-full"
+            className="h-full w-full object-contain"
             onError={() => setImageUnavailable(true)}
           />
         )}
@@ -324,16 +324,13 @@ const ProjectDetailPage = () => {
             <h2 id="store-screenshots-title" className="mb-4 text-xl font-bold text-white font-serif">
               Encuéntrala en tiendas oficiales
             </h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {(['linux', 'windows'] as const).map((platform) => {
+            <div className="grid grid-cols-1 gap-6">
+              {(['windows', 'linux'] as const).map((platform) => {
                 const screenshots = project.storeScreenshots?.[platform] ?? [];
                 if (screenshots.length === 0) return null;
 
                 return (
-                  <div
-                    key={platform}
-                    className={`glass-card rounded-2xl p-4 ${platform === 'linux' ? 'md:col-span-2' : ''}`}
-                  >
+                  <div key={platform} className="glass-card rounded-2xl p-4">
                     <h3 className="mb-3 text-lg font-semibold text-white">
                       {getPlatformName(platform)}
                     </h3>
