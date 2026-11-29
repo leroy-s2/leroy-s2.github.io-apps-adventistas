@@ -1,6 +1,6 @@
 {
   "id": "himnario-adventista",
-  "version": "2.1.4",
+  "version": "2.1.6",
   "lastUpdate": "2026-08-02",
   "storeScreenshots": {
     "linux": [
@@ -15,7 +15,7 @@
     ],
     "windows": [
       {
-        "title": "Microsoft Store",
+        "title": "certificando para Microsoft Store",
         "image": "himnario-adventista/tienda-windows.png"
       }
     ]
